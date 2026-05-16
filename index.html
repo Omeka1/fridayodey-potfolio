@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friday Omeka Odey | Operations & Fleet Management Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A192F;
+  --navy-mid: #112240;
+  --royal: #2563EB;
+  --royal-light: #3B82F6;
+  --emerald: #10B981;
+  --emerald-dim: #059669;
+  --silver: #F3F4F6;
+  --slate: #94A3B8;
+  --white: #FFFFFF;
+  --text-main: #E2E8F0;
+  --text-dim: #8892B0;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--text-main);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ——— NAV ——— */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 5%;
+  background: rgba(10,25,47,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all 0.3s;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--emerald); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--emerald);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--royal);
+  color: var(--white);
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--royal-light); transform: translateY(-1px); }
+
+/* ——— HERO ——— */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 6rem 5% 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 50%, rgba(37,99,235,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(16,185,129,0.08) 0%, transparent 60%);
+}
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-left { position: relative; z-index: 2; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(16,185,129,0.12);
+  border: 1px solid rgba(16,185,129,0.3);
+  color: var(--emerald);
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  animation: fadeUp 0.6s ease both;
+}
+.badge-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--white);
+  letter-spacing: -1.5px;
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-name .accent { color: var(--emerald); }
+.hero-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  color: var(--royal-light);
+  font-weight: 400;
+  margin-bottom: 1.8rem;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-summary {
+  color: var(--text-dim);
+  font-size: 1rem;
+  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.btn-primary {
+  background: var(--royal);
+  color: var(--white);
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-primary:hover { background: var(--royal-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,99,235,0.3); }
+.btn-outline {
+  background: transparent;
+  color: var(--text-main);
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+  border: 1px solid var(--glass-border);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-outline:hover { border-color: var(--emerald); color: var(--emerald); transform: translateY(-2px); }
+.btn-green {
+  background: rgba(16,185,129,0.15);
+  color: var(--emerald);
+  border: 1px solid rgba(16,185,129,0.3);
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-green:hover { background: rgba(16,185,129,0.25); transform: translateY(-2px); }
+
+.hero-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.hero-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  backdrop-filter: blur(10px);
+  width: 360px;
+  position: relative;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 20%; right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--royal), transparent);
+}
+.portrait-ring {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  position: relative;
+  background: linear-gradient(135deg, var(--royal), var(--emerald));
+  padding: 3px;
+}
+.portrait-inner {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--navy-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--white);
+}
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+.kpi-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+.kpi-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--white);
+  display: block;
+}
+.kpi-num .unit { color: var(--emerald); font-size: 1.1rem; }
+.kpi-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ——— SECTION BASE ——— */
+section { padding: 6rem 5%; }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--emerald);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.section-label::before { content: '//'; opacity: 0.5; }
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -1px;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+.section-line {
+  width: 50px; height: 3px;
+  background: linear-gradient(90deg, var(--royal), var(--emerald));
+  border-radius: 2px;
+  margin-bottom: 3rem;
+}
+
+/* ——— ABOUT ——— */
+#about { background: var(--navy-mid); }
+.about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+.about-visual {
+  position: relative;
+}
+.about-portrait-wrap {
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(16,185,129,0.1));
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+.about-portrait-wrap::after {
+  content: 'FRIDAY\nOMEKA\nODEY';
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  white-space: pre;
+}
+.about-accent-card {
+  position: absolute;
+  right: -1.5rem;
+  top: 40%;
+  background: var(--royal);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  min-width: 140px;
+}
+.about-accent-card .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--white);
+}
+.about-accent-card .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.7); }
+
+.about-text p { color: var(--text-dim); line-height: 1.9; margin-bottom: 1.2rem; }
+.strength-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.strength-tag {
+  background: rgba(37,99,235,0.12);
+  border: 1px solid rgba(37,99,235,0.25);
+  color: var(--royal-light);
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ——— SKILLS ——— */
+#skills {}
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.skill-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 1.8rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--royal), var(--emerald));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.skill-card:hover { border-color: rgba(37,99,235,0.3); transform: translateY(-4px); }
+.skill-card:hover::before { transform: scaleX(1); }
+.skill-icon {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+.skill-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.skill-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 1.2rem; }
+.skill-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--royal), var(--emerald));
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+.skill-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--emerald);
+  float: right;
+  margin-top: 0.3rem;
+}
+
+/* ——— EXPERIENCE ——— */
+#experience { background: var(--navy-mid); }
+.timeline { position: relative; padding-left: 3rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 1px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--royal), var(--emerald), transparent);
+}
+.timeline-item { position: relative; margin-bottom: 3.5rem; }
+.timeline-dot {
+  position: absolute;
+  left: -3rem;
+  top: 0.3rem;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--royal);
+  border: 3px solid var(--navy-mid);
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.2);
+}
+.timeline-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 2rem;
+  transition: border-color 0.2s;
+}
+.timeline-card:hover { border-color: rgba(37,99,235,0.3); }
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.timeline-role {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.timeline-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--emerald);
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.2);
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+.timeline-company {
+  color: var(--royal-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+.timeline-body { color: var(--text-dim); font-size: 0.92rem; line-height: 1.8; }
+.kpi-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+.kpi-chip {
+  background: rgba(37,99,235,0.1);
+  border: 1px solid rgba(37,99,235,0.2);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ——— RESEARCH ——— */
+#research {}
+.research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.research-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.research-card:hover { transform: translateY(-4px); border-color: rgba(16,185,129,0.3); }
+.research-card::after {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16,185,129,0.08), transparent);
+}
+.research-journal {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--emerald);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.research-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+.research-desc { color: var(--text-dim); font-size: 0.87rem; line-height: 1.7; margin-bottom: 1.2rem; }
+.research-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.status-dot { width: 6px; height: 6px; border-radius: 50%; }
+.status-published { color: var(--emerald); }
+.status-published .status-dot { background: var(--emerald); }
+.status-review { color: #F59E0B; }
+.status-review .status-dot { background: #F59E0B; }
+
+/* ——— DASHBOARD ——— */
+#dashboard { background: var(--navy-mid); }
+.dashboard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+.dash-kpi {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.dash-kpi-icon { font-size: 1.5rem; margin-bottom: 0.8rem; display: block; }
+.dash-kpi-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--white);
+  display: block;
+  line-height: 1;
+}
+.dash-kpi-num .unit { font-size: 1.2rem; color: var(--emerald); }
+.dash-kpi-label { font-size: 0.78rem; color: var(--text-dim); margin-top: 0.4rem; }
+.dash-kpi-trend {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--emerald);
+  font-family: 'JetBrains Mono', monospace;
+}
+.dashboard-charts { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; }
+.chart-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 1.8rem;
+}
+.chart-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+.bar-chart { display: flex; align-items: flex-end; gap: 0.7rem; height: 120px; }
+.bar-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.bar {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--royal), var(--emerald));
+  min-height: 10px;
+  transition: height 1s ease;
+}
+.bar-label { font-size: 0.65rem; color: var(--text-dim); text-align: center; }
+.donut-wrap { display: flex; justify-content: center; align-items: center; height: 140px; }
+.donut { position: relative; width: 120px; height: 120px; }
+.donut svg { transform: rotate(-90deg); }
+.donut-label {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.donut-label .val {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--white);
+  display: block;
+}
+.donut-label .sub { font-size: 0.65rem; color: var(--text-dim); }
+.donut-legend { margin-top: 1rem; }
+.legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--text-dim); margin-bottom: 0.4rem; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ——— EDUCATION ——— */
+#education {}
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.edu-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 2rem;
+  transition: all 0.3s;
+  position: relative;
+}
+.edu-card:hover { transform: translateY(-4px); border-color: rgba(37,99,235,0.3); }
+.edu-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+.edu-icon.blue { background: rgba(37,99,235,0.15); }
+.edu-icon.green { background: rgba(16,185,129,0.15); }
+.edu-degree {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+.edu-school { color: var(--royal-light); font-size: 0.88rem; margin-bottom: 0.3rem; }
+.edu-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* ——— STRENGTHS ——— */
+#strengths { background: var(--navy-mid); }
+.strengths-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; }
+.strength-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.strength-card:hover { border-color: rgba(16,185,129,0.3); transform: translateY(-4px); background: rgba(16,185,129,0.05); }
+.strength-emoji { font-size: 2rem; display: block; margin-bottom: 0.8rem; }
+.strength-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.strength-detail { font-size: 0.78rem; color: var(--text-dim); line-height: 1.6; }
+
+/* ——— CONTACT ——— */
+#contact {}
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.contact-info h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.contact-info p { color: var(--text-dim); line-height: 1.8; margin-bottom: 2rem; }
+.contact-items { display: flex; flex-direction: column; gap: 1rem; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+}
+.contact-ico {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: rgba(37,99,235,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-item-label { font-size: 0.75rem; color: var(--text-dim); }
+.contact-item-value { font-size: 0.92rem; color: var(--text-main); font-weight: 500; }
+
+.contact-form {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  backdrop-filter: blur(10px);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { margin-bottom: 1rem; }
+.form-label { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.4rem; display: block; letter-spacing: 0.3px; }
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--text-main);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-input:focus { border-color: var(--royal); }
+.form-textarea { min-height: 110px; resize: vertical; }
+.form-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--royal), var(--emerald-dim));
+  color: var(--white);
+  border: none;
+  padding: 0.9rem;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  letter-spacing: 0.3px;
+}
+.form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ——— FOOTER ——— */
+footer {
+  background: #070F1E;
+  border-top: 1px solid var(--glass-border);
+  padding: 2.5rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--white);
+}
+.footer-brand span { color: var(--emerald); }
+.footer-copy { color: var(--text-dim); font-size: 0.82rem; }
+.social-links { display: flex; gap: 1rem; }
+.social-link {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.social-link:hover { border-color: var(--royal); color: var(--royal-light); }
+
+/* ——— ANIMATIONS ——— */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ——— DIVIDER ——— */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  margin: 0 5%;
+}
+
+/* ——— RESPONSIVE ——— */
+@media (max-width: 900px) {
+  #hero { grid-template-columns: 1fr; padding-top: 8rem; }
+  .hero-right { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-visual { display: none; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+  .dashboard-charts { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Friday<span>.</span>Odey</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for Opportunities
+    </div>
+    <h1 class="hero-name">Friday <span class="accent">Omeka</span><br>Odey</h1>
+    <p class="hero-title">Operations &amp; Fleet Management Specialist &nbsp;|&nbsp; ICT Professional &nbsp;|&nbsp; Business Development Strategist</p>
+    <p class="hero-summary">Tech-driven operations leader with expertise in fleet coordination, sales management, financial inclusion, and ICT administration. Delivering measurable results across multi-state operations in Nigeria.</p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        View Experience
+      </a>
+      <a href="#" class="btn-green">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </a>
+      <a href="#contact" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Contact Me
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="portrait-ring">
+        <div class="portrait-inner">FO</div>
+      </div>
+      <div style="text-align:center; margin-bottom:0.5rem;">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:1.05rem;">Friday Omeka Odey</div>
+        <div style="font-size:0.8rem;color:var(--text-dim);">Cross River, Nigeria</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-item">
+          <span class="kpi-num">5<span class="unit">+</span></span>
+          <span class="kpi-label">Years Experience</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-num">4</span>
+          <span class="kpi-label">Organizations</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-num">MSc</span>
+          <span class="kpi-label">Computer Science</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-num">3<span class="unit">+</span></span>
+          <span class="kpi-label">Research Works</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Bridging Technology<br>& Operations</h2>
+  <div class="section-line"></div>
+
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-portrait-wrap">FO</div>
+      <div class="about-accent-card">
+        <div class="num">5+</div>
+        <div class="lbl">Years in Operations</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p>Friday Omeka Odey is a results-driven operations and fleet management professional with a strong technology foundation. Holding an MSc in Computer Science and extensive hands-on experience across Nigeria's financial, FMCG, and healthcare sectors, Friday brings a rare blend of analytical precision and operational leadership.</p>
+      <p>His career spans fleet coordination for major brands, sales supervision across multi-state territories, financial inclusion agent management, and academic research in computing. He has consistently leveraged ICT tools to optimize operational workflows, drive market penetration, and deliver measurable business outcomes.</p>
+      <p>Friday is distinguished by his ability to translate complex data into actionable strategies, manage diverse teams, and build lasting stakeholder relationships — making him a high-impact professional in any operations or business development environment.</p>
+      <div class="strength-tags">
+        <span class="strength-tag">Fleet Management</span>
+        <span class="strength-tag">Operations Leadership</span>
+        <span class="strength-tag">Financial Inclusion</span>
+        <span class="strength-tag">Sales Optimization</span>
+        <span class="strength-tag">ICT Administration</span>
+        <span class="strength-tag">Research & Analytics</span>
+        <span class="strength-tag">Multi-State Coordination</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Competencies</div>
+  <h2 class="section-title">Skills & Expertise</h2>
+  <div class="section-line"></div>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-icon">🚚</span>
+      <div class="skill-name">Fleet Coordination</div>
+      <div class="skill-desc">End-to-end fleet planning, tracking, dispatch management, maintenance scheduling, and driver performance optimization.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      <span class="skill-pct">90%</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">⚙️</span>
+      <div class="skill-name">Operations Management</div>
+      <div class="skill-desc">Cross-functional process design, SOP implementation, team coordination, and operational efficiency delivery.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      <span class="skill-pct">88%</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">📊</span>
+      <div class="skill-name">Data Reporting & Analytics</div>
+      <div class="skill-desc">KPI tracking, performance dashboards, field data aggregation, Excel-based analysis, and operational reporting.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      <span class="skill-pct">85%</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">📈</span>
+      <div class="skill-name">Sales Optimization</div>
+      <div class="skill-desc">Territory management, sales target execution, distributor relationship management, and route-to-market strategies.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div>
+      <span class="skill-pct">87%</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🌍</span>
+      <div class="skill-name">Market Penetration</div>
+      <div class="skill-desc">New market identification, agent network expansion, financial inclusion outreach, and customer acquisition strategies.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      <span class="skill-pct">82%</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">💻</span>
+      <div class="skill-name">IT Integration</div>
+      <div class="skill-desc">ICT systems administration, network setup, ERP usage, digital tools deployment, and tech-driven process automation.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      <span class="skill-pct">80%</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🔬</span>
+      <div class="skill-name">Research & Data Analysis</div>
+      <div class="skill-desc">Academic research methodology, quantitative data analysis, journal publication, and evidence-based reporting.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div>
+      <span class="skill-pct">83%</span>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🤝</span>
+      <div class="skill-name">Leadership & Communication</div>
+      <div class="skill-desc">Team building, stakeholder management, field staff supervision, cross-departmental collaboration, and mentoring.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:91%"></div></div>
+      <span class="skill-pct">91%</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career History</div>
+  <h2 class="section-title">Professional Experience</h2>
+  <div class="section-line"></div>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">Fleet Operations Coordinator</div>
+          <span class="timeline-period">2022 — Present</span>
+        </div>
+        <div class="timeline-company">🚛 Fusion Indulgence Service Ltd</div>
+        <div class="timeline-body">
+          Led fleet deployment and scheduling operations for distribution across multiple states, ensuring vehicle availability and minimizing downtime. Coordinated maintenance schedules, driver assignments, and fuel management systems. Implemented tracking protocols that improved delivery accuracy and reduced operational costs. Generated weekly performance reports and KPI dashboards for management decision-making.
+        </div>
+        <div class="kpi-chips">
+          <span class="kpi-chip">Fleet Tracking</span>
+          <span class="kpi-chip">Cost Reduction</span>
+          <span class="kpi-chip">Multi-State Ops</span>
+          <span class="kpi-chip">KPI Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background:var(--emerald)"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">Agency Banking & Financial Inclusion Officer</div>
+          <span class="timeline-period">2020 — 2022</span>
+        </div>
+        <div class="timeline-company">💳 Interswitch Services Ltd</div>
+        <div class="timeline-body">
+          Managed a network of agency banking agents across Cross River State, driving financial inclusion initiatives and expanding digital payment access to underserved communities. Conducted agent onboarding, training, and performance monitoring. Achieved consistent monthly targets through strategic territory management and relationship building with agent partners and local stakeholders.
+        </div>
+        <div class="kpi-chips">
+          <span class="kpi-chip">Agent Network</span>
+          <span class="kpi-chip">Financial Inclusion</span>
+          <span class="kpi-chip">Target Achievement</span>
+          <span class="kpi-chip">Digital Payments</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">Sales Supervisor / Territory Manager</div>
+          <span class="timeline-period">2018 — 2020</span>
+        </div>
+        <div class="timeline-company">🍺 International Brewery PLC</div>
+        <div class="timeline-body">
+          Supervised sales operations across assigned territories, managing a team of field sales representatives and key distributor accounts. Drove volume sales of FMCG products through effective route-to-market execution and promotions management. Consistently exceeded monthly revenue targets while building strong trade relationships and ensuring shelf availability across retail channels.
+        </div>
+        <div class="kpi-chips">
+          <span class="kpi-chip">Territory Management</span>
+          <span class="kpi-chip">Revenue Growth</span>
+          <span class="kpi-chip">Trade Relations</span>
+          <span class="kpi-chip">Team Supervision</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background:var(--emerald)"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">ICT Administrator / Research Assistant</div>
+          <span class="timeline-period">2015 — 2018</span>
+        </div>
+        <div class="timeline-company">🏥 Lutheran College of Health Technology</div>
+        <div class="timeline-body">
+          Managed ICT infrastructure, computer lab maintenance, and network administration for the institution. Provided technical support to staff and students, coordinated digital learning resources, and assisted in academic research activities. Contributed to research publications in computing and health technology, supporting the institution's academic output and digital transformation initiatives.
+        </div>
+        <div class="kpi-chips">
+          <span class="kpi-chip">ICT Administration</span>
+          <span class="kpi-chip">Network Management</span>
+          <span class="kpi-chip">Academic Research</span>
+          <span class="kpi-chip">Tech Support</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-label">Academic Work</div>
+  <h2 class="section-title">Research & Publications</h2>
+  <div class="section-line"></div>
+
+  <div class="research-grid">
+    <div class="research-card reveal">
+      <div class="research-journal">📄 Journal of Computing &amp; Technology</div>
+      <div class="research-title">Application of Machine Learning Algorithms in Healthcare Data Management Systems</div>
+      <div class="research-desc">Investigated the use of supervised learning models for patient data classification and predictive diagnostics in resource-constrained health institutions in Nigeria.</div>
+      <div class="research-status status-published"><span class="status-dot"></span> Published</div>
+    </div>
+    <div class="research-card reveal">
+      <div class="research-journal">📄 African Journal of Information Technology</div>
+      <div class="research-title">ICT Integration in Supply Chain Optimization: Evidence from Nigerian FMCG Sector</div>
+      <div class="research-desc">Examined how digital tools and ICT platforms improve supply chain efficiency, distribution tracking, and inventory control in Nigeria's fast-moving consumer goods industry.</div>
+      <div class="research-status status-published"><span class="status-dot"></span> Published</div>
+    </div>
+    <div class="research-card reveal">
+      <div class="research-journal">📄 International Journal of Operations Research</div>
+      <div class="research-title">Fleet Management Technology Adoption and Its Effect on Operational Performance in Emerging Markets</div>
+      <div class="research-desc">Analyzed the impact of GPS tracking, telematics, and fleet management software on cost reduction, delivery accuracy, and driver performance across sub-Saharan African logistics firms.</div>
+      <div class="research-status status-review"><span class="status-dot"></span> Under Review</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-label">Operational Analytics</div>
+  <h2 class="section-title">Performance Dashboard</h2>
+  <div class="section-line"></div>
+
+  <div class="dashboard-grid">
+    <div class="dash-kpi reveal">
+      <span class="dash-kpi-icon">🚚</span>
+      <span class="dash-kpi-num">98<span class="unit">%</span></span>
+      <div class="dash-kpi-label">Fleet Uptime Rate</div>
+      <span class="dash-kpi-trend">↑ +3.2%</span>
+    </div>
+    <div class="dash-kpi reveal">
+      <span class="dash-kpi-icon">📦</span>
+      <span class="dash-kpi-num">500<span class="unit">+</span></span>
+      <div class="dash-kpi-label">Deliveries Coordinated</div>
+      <span class="dash-kpi-trend">↑ Monthly</span>
+    </div>
+    <div class="dash-kpi reveal">
+      <span class="dash-kpi-icon">👥</span>
+      <span class="dash-kpi-num">200<span class="unit">+</span></span>
+      <div class="dash-kpi-label">Agents Managed</div>
+      <span class="dash-kpi-trend">↑ Peak</span>
+    </div>
+    <div class="dash-kpi reveal">
+      <span class="dash-kpi-icon">🗺️</span>
+      <span class="dash-kpi-num">6<span class="unit">+</span></span>
+      <div class="dash-kpi-label">States Covered</div>
+      <span class="dash-kpi-trend">Cross River+</span>
+    </div>
+  </div>
+
+  <div class="dashboard-charts">
+    <div class="chart-card reveal">
+      <div class="chart-title">📈 Sales Performance — Quarterly Growth</div>
+      <div class="bar-chart">
+        <div class="bar-item"><div class="bar" style="height:55px"></div><span class="bar-label">Q1 '22</span></div>
+        <div class="bar-item"><div class="bar" style="height:70px"></div><span class="bar-label">Q2 '22</span></div>
+        <div class="bar-item"><div class="bar" style="height:65px"></div><span class="bar-label">Q3 '22</span></div>
+        <div class="bar-item"><div class="bar" style="height:80px"></div><span class="bar-label">Q4 '22</span></div>
+        <div class="bar-item"><div class="bar" style="height:90px"></div><span class="bar-label">Q1 '23</span></div>
+        <div class="bar-item"><div class="bar" style="height:95px"></div><span class="bar-label">Q2 '23</span></div>
+        <div class="bar-item"><div class="bar" style="height:110px"></div><span class="bar-label">Q3 '23</span></div>
+        <div class="bar-item"><div class="bar" style="height:118px"></div><span class="bar-label">Q4 '23</span></div>
+      </div>
+    </div>
+
+    <div class="chart-card reveal">
+      <div class="chart-title">🔧 Fleet Health Overview</div>
+      <div class="donut-wrap">
+        <div class="donut">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#grad1)" stroke-width="12"
+              stroke-dasharray="275 314" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#10B981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="donut-label"><span class="val">87%</span><span class="sub">Health</span></div>
+        </div>
+      </div>
+      <div class="donut-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:var(--emerald)"></span> Operational (87%)</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--royal)"></span> Maintenance (9%)</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#475569"></span> Inactive (4%)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Qualifications</div>
+  <h2 class="section-title">Education & Certifications</h2>
+  <div class="section-line"></div>
+
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-icon blue">🎓</div>
+      <div class="edu-degree">MSc Computer Science</div>
+      <div class="edu-school">University — Nigeria</div>
+      <div class="edu-year">Postgraduate | Computer Science & IT</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon blue">🎓</div>
+      <div class="edu-degree">BSc Computer Science</div>
+      <div class="edu-school">University — Nigeria</div>
+      <div class="edu-year">Undergraduate | Computer Science</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon green">🇳🇬</div>
+      <div class="edu-degree">NYSC — National Service</div>
+      <div class="edu-school">National Youth Service Corps</div>
+      <div class="edu-year">Mandatory Service | Nigeria</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon green">📜</div>
+      <div class="edu-degree">Fleet Management Certification</div>
+      <div class="edu-school">Professional Development</div>
+      <div class="edu-year">Operations & Logistics</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- STRENGTHS -->
+<section id="strengths">
+  <div class="section-label">Core Qualities</div>
+  <h2 class="section-title">Leadership Strengths</h2>
+  <div class="section-line"></div>
+
+  <div class="strengths-grid">
+    <div class="strength-card reveal">
+      <span class="strength-emoji">🎯</span>
+      <div class="strength-name">Leadership</div>
+      <div class="strength-detail">Proven ability to lead diverse teams, set strategic direction, and inspire performance across operational levels.</div>
+    </div>
+    <div class="strength-card reveal">
+      <span class="strength-emoji">🧠</span>
+      <div class="strength-name">Strategic Thinking</div>
+      <div class="strength-detail">Data-informed decision making, long-range planning, and the ability to convert operational challenges into growth opportunities.</div>
+    </div>
+    <div class="strength-card reveal">
+      <span class="strength-emoji">🤝</span>
+      <div class="strength-name">Customer Engagement</div>
+      <div class="strength-detail">Deep understanding of customer needs, stakeholder communication, and building long-term trust-based relationships.</div>
+    </div>
+    <div class="strength-card reveal">
+      <span class="strength-emoji">⚡</span>
+      <div class="strength-name">Adaptability</div>
+      <div class="strength-detail">Thrives in dynamic, fast-paced environments — quickly adjusting to new industry challenges and emerging market conditions.</div>
+    </div>
+    <div class="strength-card reveal">
+      <span class="strength-emoji">🔗</span>
+      <div class="strength-name">Team Coordination</div>
+      <div class="strength-detail">Expertise in synchronizing multi-disciplinary teams across field and office environments to deliver unified results.</div>
+    </div>
+    <div class="strength-card reveal">
+      <span class="strength-emoji">📡</span>
+      <div class="strength-name">Tech Savviness</div>
+      <div class="strength-detail">Ability to deploy and leverage technology tools — from fleet systems to digital payment platforms — for operational advantage.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Let's Connect</h2>
+  <div class="section-line"></div>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Open to New Opportunities</h3>
+      <p>Whether you're looking for an experienced operations professional, fleet manager, or business development strategist, I'd love to discuss how my skills and experience can create value for your organization.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-ico">📧</div>
+          <div>
+            <div class="contact-item-label">Email Address</div>
+            <div class="contact-item-value">odeyfislgroup@outlook.com &nbsp;|&nbsp; fridayodey50@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">📱</div>
+          <div>
+            <div class="contact-item-label">Phone Number</div>
+            <div class="contact-item-value">08067449679 &nbsp;|&nbsp; 07081947049</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">🔗</div>
+          <div>
+            <div class="contact-item-label">LinkedIn Profile</div>
+            <div class="contact-item-value">linkedin.com/in/odeyfisl</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">📍</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-value">Cross River State, Nigeria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="john@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input type="text" class="form-input" placeholder="Job Opportunity / Collaboration">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input form-textarea" placeholder="Tell me about the opportunity or how we can work together..."></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Friday<span>.</span>Odey</div>
+  <div class="footer-copy">© 2025 Friday Omeka Odey. All rights reserved. — Cross River, Nigeria</div>
+  <div class="social-links">
+    <a href="https://linkedin.com/in/odeyfisl" class="social-link" title="LinkedIn" target="_blank">in</a>
+    <a href="mailto:odeyfislgroup@outlook.com" class="social-link" title="Email">@</a>
+    <a href="#" class="social-link" title="GitHub">gh</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = (i % 4) * 0.1 + 's';
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Animated counters
+function animateCounter(el, target, suffix = '') {
+  let start = 0;
+  const duration = 2000;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = Math.floor(start) + suffix;
+  }, 16);
+}
+
+const kpiObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const nums = entry.target.querySelectorAll('.dash-kpi-num');
+      nums.forEach(num => {
+        const text = num.textContent;
+        const match = text.match(/(\d+)/);
+        if (match) {
+          const unit = num.querySelector('.unit');
+          const unitText = unit ? unit.outerHTML : '';
+          animateCounter({ textContent: '' }, parseInt(match[1]));
+        }
+      });
+      kpiObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const dashSection = document.getElementById('dashboard');
+if (dashSection) kpiObserver.observe(dashSection);
+
+// Sticky nav shadow on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.boxShadow = '0 4px 40px rgba(0,0,0,0.3)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
